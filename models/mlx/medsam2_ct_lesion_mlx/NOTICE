@@ -1,0 +1,9 @@
+MedSAM2 CT lesion source checkpoint
+Original publisher: WangLab; authors: Jun Ma, Zongxin Yang, Sumin Kim, Bihui Chen, Mohammed Baharoon, Adibvafa Fallahpour, Reza Asakereh, Hongwei Lyu, and Bo Wang.
+Source model card: https://huggingface.co/wanglab/MedSAM2/blob/e4a6f35edd7e091619cbc0750f462f1574e23955/README.md
+Source checkpoint: https://huggingface.co/wanglab/MedSAM2/resolve/e4a6f35edd7e091619cbc0750f462f1574e23955/MedSAM2_CTLesion.pt
+Paper: https://arxiv.org/abs/2504.03600
+The source model card identifies CC-BY-SA-4.0: https://creativecommons.org/licenses/by-sa/4.0/
+The same source states that model weights can only be used for research and education. The relationship between these statements has not been clarified by the publisher.
+
+Changes: MedMLX converted the CT lesion checkpoint to MLX safetensors without retraining. Retain the source attribution, license link, supplied notices, and indication of changes.

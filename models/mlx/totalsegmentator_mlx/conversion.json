@@ -1,0 +1,502 @@
+{
+  "architecture": "dynamic_network_architectures.architectures.unet.PlainConvUNet",
+  "configuration": "3d_fullres",
+  "conversion_contract_version": 1,
+  "engine_version": "0.9.0",
+  "folds": [
+    {
+      "checkpoint": "checkpoint_final",
+      "fold": 0,
+      "source_checkpoint": "checkpoint_final.pth",
+      "source_mtime_ns": 1791885617203192438,
+      "source_size_bytes": 251697787
+    }
+  ],
+  "schema_version": "nnunet-mlx.conversion.v1",
+  "source_dataset": {
+    "channel_names": {
+      "0": "CT"
+    },
+    "description": "Segmentation",
+    "file_ending": ".nii.gz",
+    "labels": {
+      "adrenal_gland_left": 9,
+      "adrenal_gland_right": 8,
+      "background": 0,
+      "colon": 20,
+      "duodenum": 19,
+      "esophagus": 15,
+      "gallbladder": 4,
+      "kidney_cyst_left": 23,
+      "kidney_cyst_right": 24,
+      "kidney_left": 3,
+      "kidney_right": 2,
+      "liver": 5,
+      "lung_lower_lobe_left": 11,
+      "lung_lower_lobe_right": 14,
+      "lung_middle_lobe_right": 13,
+      "lung_upper_lobe_left": 10,
+      "lung_upper_lobe_right": 12,
+      "pancreas": 7,
+      "prostate": 22,
+      "small_bowel": 18,
+      "spleen": 1,
+      "stomach": 6,
+      "thyroid_gland": 17,
+      "trachea": 16,
+      "urinary_bladder": 21
+    },
+    "licence": "-",
+    "name": "Segmentation of X",
+    "numTraining": 1559,
+    "overwrite_image_reader_writer": "NibabelIOWithReorient",
+    "reference": "Jakob",
+    "release": "0.0"
+  },
+  "source_plans": {
+    "configurations": {
+      "2d": {
+        "UNet_base_num_features": 32,
+        "UNet_class_name": "PlainConvUNet",
+        "batch_dice": true,
+        "batch_size": 46,
+        "conv_kernel_sizes": [
+          [
+            3,
+            3
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            3,
+            3
+          ]
+        ],
+        "data_identifier": "nnUNetPlans_2d",
+        "median_image_size_in_voxels": [
+          227.0,
+          239.0
+        ],
+        "n_conv_per_stage_decoder": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "n_conv_per_stage_encoder": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "normalization_schemes": [
+          "CTNormalization"
+        ],
+        "num_pool_per_axis": [
+          6,
+          6
+        ],
+        "patch_size": [
+          256,
+          256
+        ],
+        "pool_op_kernel_sizes": [
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            2
+          ]
+        ],
+        "preprocessor_name": "DefaultPreprocessor",
+        "resampling_fn_data": "resample_data_or_seg_to_shape",
+        "resampling_fn_data_kwargs": {
+          "force_separate_z": null,
+          "is_seg": false,
+          "order": 3,
+          "order_z": 0
+        },
+        "resampling_fn_probabilities": "resample_data_or_seg_to_shape",
+        "resampling_fn_probabilities_kwargs": {
+          "force_separate_z": null,
+          "is_seg": false,
+          "order": 1,
+          "order_z": 0
+        },
+        "resampling_fn_seg": "resample_data_or_seg_to_shape",
+        "resampling_fn_seg_kwargs": {
+          "force_separate_z": null,
+          "is_seg": true,
+          "order": 1,
+          "order_z": 0
+        },
+        "spacing": [
+          1.5,
+          1.5
+        ],
+        "unet_max_num_features": 512,
+        "use_mask_for_norm": [
+          false
+        ]
+      },
+      "3d_cascade_fullres": {
+        "inherits_from": "3d_fullres",
+        "previous_stage": "3d_lowres"
+      },
+      "3d_fullres": {
+        "UNet_base_num_features": 32,
+        "UNet_class_name": "PlainConvUNet",
+        "batch_dice": true,
+        "batch_size": 2,
+        "conv_kernel_sizes": [
+          [
+            3,
+            3,
+            3
+          ],
+          [
+            3,
+            3,
+            3
+          ],
+          [
+            3,
+            3,
+            3
+          ],
+          [
+            3,
+            3,
+            3
+          ],
+          [
+            3,
+            3,
+            3
+          ],
+          [
+            3,
+            3,
+            3
+          ]
+        ],
+        "data_identifier": "nnUNetPlans_3d_fullres",
+        "median_image_size_in_voxels": [
+          227.0,
+          227.0,
+          239.0
+        ],
+        "n_conv_per_stage_decoder": [
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "n_conv_per_stage_encoder": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "normalization_schemes": [
+          "CTNormalization"
+        ],
+        "num_pool_per_axis": [
+          5,
+          5,
+          5
+        ],
+        "patch_size": [
+          128,
+          128,
+          128
+        ],
+        "pool_op_kernel_sizes": [
+          [
+            1,
+            1,
+            1
+          ],
+          [
+            2,
+            2,
+            2
+          ],
+          [
+            2,
+            2,
+            2
+          ],
+          [
+            2,
+            2,
+            2
+          ],
+          [
+            2,
+            2,
+            2
+          ],
+          [
+            2,
+            2,
+            2
+          ]
+        ],
+        "preprocessor_name": "DefaultPreprocessor",
+        "resampling_fn_data": "resample_data_or_seg_to_shape",
+        "resampling_fn_data_kwargs": {
+          "force_separate_z": null,
+          "is_seg": false,
+          "order": 3,
+          "order_z": 0
+        },
+        "resampling_fn_probabilities": "resample_data_or_seg_to_shape",
+        "resampling_fn_probabilities_kwargs": {
+          "force_separate_z": null,
+          "is_seg": false,
+          "order": 1,
+          "order_z": 0
+        },
+        "resampling_fn_seg": "resample_data_or_seg_to_shape",
+        "resampling_fn_seg_kwargs": {
+          "force_separate_z": null,
+          "is_seg": true,
+          "order": 1,
+          "order_z": 0
+        },
+        "spacing": [
+          1.5,
+          1.5,
+          1.5
+        ],
+        "unet_max_num_features": 320,
+        "use_mask_for_norm": [
+          false
+        ]
+      },
+      "3d_lowres": {
+        "UNet_base_num_features": 32,
+        "UNet_class_name": "PlainConvUNet",
+        "batch_dice": false,
+        "batch_size": 2,
+        "conv_kernel_sizes": [
+          [
+            3,
+            3,
+            3
+          ],
+          [
+            3,
+            3,
+            3
+          ],
+          [
+            3,
+            3,
+            3
+          ],
+          [
+            3,
+            3,
+            3
+          ],
+          [
+            3,
+            3,
+            3
+          ],
+          [
+            3,
+            3,
+            3
+          ]
+        ],
+        "data_identifier": "nnUNetPlans_3d_lowres",
+        "median_image_size_in_voxels": [
+          196,
+          196,
+          206
+        ],
+        "n_conv_per_stage_decoder": [
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "n_conv_per_stage_encoder": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "next_stage": "3d_cascade_fullres",
+        "normalization_schemes": [
+          "CTNormalization"
+        ],
+        "num_pool_per_axis": [
+          5,
+          5,
+          5
+        ],
+        "patch_size": [
+          128,
+          128,
+          128
+        ],
+        "pool_op_kernel_sizes": [
+          [
+            1,
+            1,
+            1
+          ],
+          [
+            2,
+            2,
+            2
+          ],
+          [
+            2,
+            2,
+            2
+          ],
+          [
+            2,
+            2,
+            2
+          ],
+          [
+            2,
+            2,
+            2
+          ],
+          [
+            2,
+            2,
+            2
+          ]
+        ],
+        "preprocessor_name": "DefaultPreprocessor",
+        "resampling_fn_data": "resample_data_or_seg_to_shape",
+        "resampling_fn_data_kwargs": {
+          "force_separate_z": null,
+          "is_seg": false,
+          "order": 3,
+          "order_z": 0
+        },
+        "resampling_fn_probabilities": "resample_data_or_seg_to_shape",
+        "resampling_fn_probabilities_kwargs": {
+          "force_separate_z": null,
+          "is_seg": false,
+          "order": 1,
+          "order_z": 0
+        },
+        "resampling_fn_seg": "resample_data_or_seg_to_shape",
+        "resampling_fn_seg_kwargs": {
+          "force_separate_z": null,
+          "is_seg": true,
+          "order": 1,
+          "order_z": 0
+        },
+        "spacing": [
+          1.7389111114500002,
+          1.7389111114500002,
+          1.7389111114500002
+        ],
+        "unet_max_num_features": 320,
+        "use_mask_for_norm": [
+          false
+        ]
+      }
+    },
+    "dataset_name": "Dataset291_TotalSegmentator_part1_organs_1559subj",
+    "experiment_planner_used": "ExperimentPlanner",
+    "foreground_intensity_properties_per_channel": {
+      "0": {
+        "max": 3606.0,
+        "mean": -370.00039267657144,
+        "median": -249.0,
+        "min": -3139.0,
+        "percentile_00_5": -1024.0,
+        "percentile_99_5": 276.0,
+        "std": 436.5998675471528
+      }
+    },
+    "image_reader_writer": "NibabelIOWithReorient",
+    "label_manager": "LabelManager",
+    "original_median_shape_after_transp": [
+      227,
+      227,
+      240
+    ],
+    "original_median_spacing_after_transp": [
+      1.5,
+      1.5,
+      1.5
+    ],
+    "plans_name": "nnUNetPlans",
+    "transpose_backward": [
+      0,
+      1,
+      2
+    ],
+    "transpose_forward": [
+      0,
+      1,
+      2
+    ]
+  },
+  "source_profile": "nnunet-v2.8.1-default",
+  "spatial_dims": 3
+}

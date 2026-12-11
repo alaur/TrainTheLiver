@@ -1,0 +1,17 @@
+{
+    "channel_names": {
+        "0": "CT"
+    },
+    "labels": {
+        "background": 0,
+        "portal_vein": 1,
+        "hepatic_vein": 2
+    },
+    "numTraining": 224,
+    "file_ending": ".nii.gz",
+    "overwrite_image_reader_writer": "NibabelIOWithReorient",
+    "name": "HVM_PVHV",
+    "description": "HVM (Zenodo 19885789, CC-BY 4.0): portal vein / hepatic vein",
+    "license": "CC-BY 4.0 (HVM)",
+    "reference": "Hepatic Vessel Map, Scientific Data 2026"
+}

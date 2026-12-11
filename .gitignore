@@ -1,0 +1,22 @@
+# Byte-compiled / optimized / end-of-line artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+venv/
+env/
+.env
+
+# OS files
+.DS_Store
+
+# Project specific
+output/
+scratch/
+*.log
+
+# Poids de modèles (téléchargés séparément, ne pas committer)
+*.pth
+*.safetensors
+models/*/.cache/
